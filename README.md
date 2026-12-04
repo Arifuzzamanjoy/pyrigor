@@ -156,9 +156,10 @@ pyrigor --fix --select PYR402 path/
 pyrigor --diff --select=PYR402 path/
 ```
 
-`--fix` writes only the selected safe fixes and reports changed files. The `--diff` flag previews the same changes
-without writing. Fixer modes require explicit PYR402 selection; ordinary linting remains read-only. Both
-`--select PYR402` and `--select=PYR402` are accepted.
+`--fix` writes the selected fixes and reports changed files. The fix is classified `unsafe`: an existing positional call
+to a fixed function raises `TypeError` at runtime. The `--diff` flag previews the same changes without writing. Fixer
+modes require explicit PYR402 selection; ordinary linting remains read-only. Both `--select PYR402` and
+`--select=PYR402` are accepted.
 
 In diagnostic mode, exit code 1 means findings were reported. In fix mode, it means at least one source-file write
 failed. Each writing error names the file and operating system error on stderr. Other files are still processed, and

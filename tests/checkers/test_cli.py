@@ -87,7 +87,7 @@ def test_run_delegates_to_main_using_sys_argv(tmp_path: Path, monkeypatch: pytes
 def test_run_fix_select_pyr402_writes_changed_file(
     *, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    """--fix with explicit PYR402 selection applies the safe fixer in place."""
+    """--fix with explicit PYR402 selection applies the fixer in place."""
     source_file = tmp_path / "source.py"
     source_file.write_text("def apply(weight, bias):\n    ...\n")
     monkeypatch.setattr("sys.argv", ["pyrigor", "--fix", "--select", "PYR402", str(source_file)])
@@ -721,8 +721,8 @@ _EXPECTED_HELP_LINES: Final = (
     ),
     "--output-format {human,json} Output format (default: human).",
     "--exclude PATH Exclude this file or directory (and its contents), comma-separated; may be repeated.",
-    "--fix Apply safe fixes for the explicitly selected rules.",
-    "--diff Show safe fixes as a unified diff without writing.",
+    "--fix Apply the selected fixes; positional calls may break.",
+    "--diff Show those fixes as a unified diff without writing.",
 )
 
 

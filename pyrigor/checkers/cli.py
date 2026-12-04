@@ -758,8 +758,8 @@ def _build_parser() -> argparse.ArgumentParser:
         metavar="PATH",
         help="Exclude this file or directory (and its contents), comma-separated; may be repeated.",
     )
-    parser.add_argument("--fix", action="store_true", help="Apply safe fixes for the explicitly selected rules.")
-    parser.add_argument("--diff", action="store_true", help="Show safe fixes as a unified diff without writing.")
+    parser.add_argument("--fix", action="store_true", help="Apply the selected fixes; positional calls may break.")
+    parser.add_argument("--diff", action="store_true", help="Show those fixes as a unified diff without writing.")
     parser.add_argument("paths", nargs="+", help="Files or directories to check.")
     return parser
 
@@ -871,7 +871,7 @@ def _validate_fixer_selection(*, fix: bool, diff: bool, select: set[str] | None)
 
 
 def _run_fixes(*, paths: list[str], excludes: list[str] | None, diff: bool) -> int:
-    """Apply or preview the selected safe fixes."""
+    """Apply or preview the selected fixes."""
     files = _collect_python_files(paths=paths, excludes=excludes)
     return max((_fix_path(path=path, diff=diff) for path in files), default=0)
 
@@ -898,7 +898,7 @@ def _fix_path(*, path: str, diff: bool) -> int:
 
 
 def _read_and_prepare_fix(*, path: str) -> _FixInput | None:
-    """Read one file and prepare its safe fix, reporting rejected inputs."""
+    """Read one file and prepare its fix, reporting rejected inputs."""
     source_result = _read_fix_source(path=path)
     if isinstance(source_result, _FixSourceFailed):
         message = escape_diagnostic_text(text=source_result.error.message)

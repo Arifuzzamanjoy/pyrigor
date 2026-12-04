@@ -8,6 +8,11 @@ default for incremental changes. Minor bumps are reserved for changes that shift
 
 ## [Unreleased]
 
+### Fixed
+
+- Stopped calling the PYR402 fix safe in `--help` and the README. It is `unsafe`: existing positional calls to a fixed
+  function fail at runtime (#412).
+
 ## [0.14.1] 2026-10-20
 
 ### Changed
